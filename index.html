@@ -234,12 +234,21 @@
       </div>
     </section>
 
-    <!-- CERTIFICATIONS: ISO badges (assets/iso-*.svg). -->
+    <!-- CERTIFICATIONS: ISO badges (assets/iso-*.svg) + IAF logo.
+         Each badge is a link to the certificate PDF; js/site.js turns it into a pop-up viewer (data-cert = image shown in the pop-up).
+         To change a certificate: replace the files in certs/ and assets/cert-*.webp, and edit the data-* values. -->
     <section class="iso" aria-label="Certifications">
       <div class="wrap">
         <p>Certified Quality, Safety &amp; Environment</p>
-        <div class="logos"><img src="assets/iso-9001.svg" alt="ISO 9001"><img src="assets/iso-14001.svg"
-            alt="ISO 14001"><img src="assets/iso-45001.svg" alt="ISO 45001"></div>
+        <div class="logos" data-cert-group="home">
+          <a class="cert-open" href="certs/monocoque-iso-9001-qms.pdf" data-cert="assets/cert-iso-9001-qms.webp" data-title="ISO 9001:2015 - Quality Management Systems" data-no="E20261157785" aria-label="View ISO 9001 certificate"><img src="assets/iso-9001.svg" alt="ISO 9001 certified"></a>
+          <a class="cert-open" href="certs/monocoque-iso-14001-ems.pdf" data-cert="assets/cert-iso-14001-ems.webp" data-title="ISO 14001:2015 - Environmental Management Systems" data-no="E20261157786" aria-label="View ISO 14001 certificate"><img src="assets/iso-14001.svg" alt="ISO 14001 certified"></a>
+          <a class="cert-open" href="certs/monocoque-iso-45001-ohsms.pdf" data-cert="assets/cert-iso-45001-ohsms.webp" data-title="ISO 45001:2018 - Occupational Health and Safety Management Systems" data-no="E20261157787" aria-label="View ISO 45001 certificate"><img src="assets/iso-45001.svg" alt="ISO 45001 certified"></a>
+        </div>
+        <div class="iaf">
+          <img src="assets/iaf-logo.png" alt="International Accreditation Forum (IAF) logo" width="96" height="61" loading="lazy">
+          <span>Certificates issued by an EGAC-accredited body.<br>EGAC is an IAF MLA signatory.</span>
+        </div>
       </div>
     </section>
 

@@ -1,6 +1,7 @@
 /* FILE GUIDE: js/site.js - behaviour shared by every page (plain JavaScript, no libraries).
    Each block below is independent and does nothing if its elements are not on the page.
-   Order: 1 page load, 2 sticky header, 3 mobile menu, 4 hero slider, 5 count-up numbers, 6 carousel arrows. */
+   Order: 1 page load, 2 sticky header, 3 mobile menu, 4 hero slider, 5 count-up numbers, 6 carousel arrows,
+   7 certificate pop-up viewer. */
 (function () {
   // ---- 1. PAGE LOAD: hide the preloader and start the 'rise' entrance animation ----
   var doc = document.documentElement;
@@ -90,4 +91,102 @@
       if (track) track.scrollBy({ left: parseInt(b.dataset.dir, 10) * 260, behavior: 'smooth' });
     });
   });
+
+  // ---- 7. CERTIFICATE POP-UP VIEWER ----
+  // Any link like <a href="certs/x.pdf" data-cert="assets/x.webp" data-title="..." data-no="...">
+  // opens the image in a pop-up (Esc / click outside / x to close, arrow keys or buttons for next/previous).
+  // Links sharing the same parent [data-cert-group] can be flipped through. Without JavaScript the link simply opens the PDF.
+  var certLinks = document.querySelectorAll('a[data-cert]');
+  if (certLinks.length) {
+    var lb, lbImg, lbTitle, lbNo, lbDl, lbPrev, lbNext, lbClose, lastFocus, items = [], pos = 0;
+
+    // build the pop-up markup once, the first time it is needed
+    function buildViewer() {
+      if (lb) return;
+      lb = document.createElement('div');
+      lb.className = 'cert-lb';
+      lb.setAttribute('role', 'dialog');
+      lb.setAttribute('aria-modal', 'true');
+      lb.setAttribute('aria-label', 'Certificate viewer');
+      lb.innerHTML =
+        '<div class="cert-lb-box">' +
+          '<div class="cert-lb-bar"><div><b></b><span></span></div>' +
+            '<a class="btn btn-o" download>Download PDF</a>' +
+            '<button type="button" class="cert-lb-x" aria-label="Close">&times;</button></div>' +
+          '<div class="cert-lb-view"><img alt="">' +
+            '<button type="button" class="cert-lb-nav cert-lb-prev" aria-label="Previous certificate">&lsaquo;</button>' +
+            '<button type="button" class="cert-lb-nav cert-lb-next" aria-label="Next certificate">&rsaquo;</button></div>' +
+        '</div>';
+      document.body.appendChild(lb);
+      lbImg = lb.querySelector('img');
+      lbTitle = lb.querySelector('.cert-lb-bar b');
+      lbNo = lb.querySelector('.cert-lb-bar span');
+      lbDl = lb.querySelector('.cert-lb-bar a');
+      lbPrev = lb.querySelector('.cert-lb-prev');
+      lbNext = lb.querySelector('.cert-lb-next');
+      lbClose = lb.querySelector('.cert-lb-x');
+      lbClose.addEventListener('click', closeViewer);
+      lbPrev.addEventListener('click', function () { showCert(pos - 1); });
+      lbNext.addEventListener('click', function () { showCert(pos + 1); });
+      lb.addEventListener('click', function (e) { if (e.target === lb) closeViewer(); }); // click on the dark backdrop
+    }
+
+    // show certificate number n of the current group (wraps around)
+    function showCert(n) {
+      pos = (n + items.length) % items.length;
+      var a = items[pos];
+      lbImg.src = a.dataset.cert;
+      lbImg.alt = a.dataset.title + ' - certificate of Monocoque Private Limited';
+      lbTitle.textContent = a.dataset.title;
+      lbNo.textContent = 'Certificate No. ' + a.dataset.no;
+      lbDl.href = a.getAttribute('href');
+      lbPrev.hidden = lbNext.hidden = items.length < 2;
+    }
+
+    function openViewer(link) {
+      buildViewer();
+      var group = link.closest('[data-cert-group]');
+      var all = group ? group.querySelectorAll('a[data-cert]') : [link];
+      var seen = {};
+      items = [];
+      Array.prototype.forEach.call(all, function (a) {   // one entry per certificate (a card has two links to the same one)
+        if (!seen[a.dataset.cert]) { seen[a.dataset.cert] = 1; items.push(a); }
+      });
+      var start = 0;
+      items.forEach(function (a, i) { if (a.dataset.cert === link.dataset.cert) start = i; });
+      lastFocus = document.activeElement;
+      showCert(start);
+      lb.classList.add('open');
+      doc.classList.add('lb-lock');
+      lbClose.focus();
+    }
+
+    function closeViewer() {
+      if (!lb || !lb.classList.contains('open')) return;
+      lb.classList.remove('open');
+      doc.classList.remove('lb-lock');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    certLinks.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // let "open in new tab" work normally
+        e.preventDefault();
+        openViewer(a);
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lb || !lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeViewer();
+      else if (e.key === 'ArrowLeft' && items.length > 1) showCert(pos - 1);
+      else if (e.key === 'ArrowRight' && items.length > 1) showCert(pos + 1);
+      else if (e.key === 'Tab') {                          // keep keyboard focus inside the pop-up
+        var f = Array.prototype.filter.call(lb.querySelectorAll('a[href], button'), function (x) { return !x.hidden; });
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
 })();
