@@ -45,3 +45,17 @@ RewriteRule ^([^.]+)$ $1.html [L]
 #    Example: /about/ -> /about  (real folders such as /assets/ are not changed)
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# ==========================================================
+# Monocoque India - browser cache rules
+# CSS, JS and HTML: the browser must ask the server "has this file changed?" every time.
+#   - file unchanged -> server answers "not modified" (tiny, fast), the browser keeps its copy
+#   - file replaced  -> the browser downloads the new file at once
+# So after uploading a new site.css / site.js / page, visitors see it without clearing their cache.
+# Images, fonts and PDFs are not touched (they keep the normal cache and stay fast).
+# ==========================================================
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|html)$">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </FilesMatch>
+</IfModule>
