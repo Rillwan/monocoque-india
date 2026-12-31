@@ -2807,3 +2807,33 @@ html.lb-lock {
         right: 12px
     }
 }
+
+/* ===== MACHINERY PAGES + NAV DROPDOWN ===== */
+.dd{position:relative}
+.sub{position:absolute;top:100%;left:0;display:none;flex-direction:column;gap:4px;min-width:240px;padding:12px 18px;background:var(--white);border:1px solid var(--line);border-radius:12px;z-index:20}
+.dd:hover .sub,.dd:focus-within .sub{display:flex}
+.nav .sub a{white-space:nowrap;padding:8px 0}
+.mjump{border-bottom:1px solid var(--line)}
+.mjump .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:16px;padding-bottom:16px;font-weight:700}
+.machine,.sec[id]{scroll-margin-top:90px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;align-items:start}
+.mc{background:var(--white);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mc>img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff;display:block}
+.mc>div{padding:18px}
+.mc p{color:var(--muted);margin:6px 0 12px}
+.mc details{margin-bottom:12px}
+.mc summary{cursor:pointer;font-weight:700}
+.mc dl div,.mspec div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+dd{text-align:right}
+.mlink{color:var(--blue);font-weight:700}
+.mfeat{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.mfeat img,.mgal img{width:100%;border-radius:var(--r);display:block}
+.mstats{display:flex;flex-wrap:wrap;gap:28px;list-style:none;margin:24px 0}
+.mstats b{display:block;font-size:1.7rem;color:var(--navy)}
+.mpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 32px;margin:40px 0;padding-left:20px}
+.mspec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 40px;margin:14px 0 40px}
+.mgal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mgal img{height:100%;object-fit:cover;aspect-ratio:3/2}
+@media(max-width:1024px){.sub{position:static;display:flex;border:0;padding:0 0 0 16px;min-width:0}.mfeat{grid-template-columns:1fr}}
+@media(max-width:760px){.mgal{grid-template-columns:1fr}}
+.dd>a{display:block}

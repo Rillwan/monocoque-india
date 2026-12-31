@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- PAGE GUIDE: CONSTRUCTION MACHINERY
+     Styles : css/site.css (shared by every page; design colours are the variables at the top of that file)
+     Scripts: js/site.js (shared)
+     Layout : header -> main sections -> footer. The header, icon sprite and footer are the same on every page,
+              so when you change a menu link or footer detail, change it in ALL .html files. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO: page title and description shown in Google results. Keep the title under ~60 characters. -->
+<title>Construction Machinery | Monocoque India</title>
+<meta name="description" content="Compact construction machinery from Monocoque, including the QUE Track Dumper.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Construction Machinery | Monocoque India">
+<meta property="og:description" content="Engineering Precision. Manufacturing Excellence. Building the Future.">
+<meta property="og:image" content="assets/og-image-photo.jpg">
+<link rel="icon" type="image/png" href="assets/favicon-new.png">
+<!-- STYLES: the one shared stylesheet -->
+<link rel="stylesheet" href="css/site.css?v=20270101">
+</head>
+<body>
+<!-- ICON SPRITE: all icons used on the page are defined here once. Use one with <svg class="i"><use href="#name"/></svg> (ids: shield, gear, leaf, users, ship, drop, plane, car, plant, arr ...). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="7"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 2 4 5"/></symbol>
+<symbol id="ship" viewBox="0 0 24 24"><path d="M3 15l2 4h14l2-4z"/><path d="M6 15V10h12v5M9 10V6h6v4M12 6V3"/></symbol>
+<symbol id="drop" viewBox="0 0 24 24"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 3z"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="M4 16v-4l2-5h12l2 5v4zM4 16v2M20 16v2M4 12h16"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></symbol>
+<symbol id="plant" viewBox="0 0 24 24"><path d="M3 20V9l6 4V9l6 4V5h3v15zM3 20h18"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</defs></svg>
+<!-- HEADER: sticky top bar. Logo, menu links (class="on" marks the current page), "Get a Quote" button and mobile burger. -->
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Monocoque India home"><img src="assets/logo-new.png" alt="Monocoque"></a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="sectors.html">Industries</a>
+      <div class="dd"><a class="on" href="agricultural-machinery.html">Machinery &#9662;</a><div class="sub"><a href="agricultural-machinery.html">Agricultural Machinery</a><a href="construction-machinery.html">Construction Machinery</a></div></div>
+      <a href="career.html">Careers</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn btn-p" href="contact.html">Get a Quote</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
+  </div>
+</header>
+<!-- MAIN CONTENT: every <section> below is one block of the page, from top to bottom. -->
+<main>
+<section class="ph"><div class="ph-img"><img src="assets/machinery/que-work.jpg" alt="" loading="lazy"></div><div class="wrap"><div><p class="crumb"><a href="index.html">Home</a> / Construction Machinery</p><h1>Construction Machinery</h1><p class="lead">Compact, dependable machines for tight and demanding job sites.</p></div></div></section>
+<!-- ADD A NEW MACHINE: copy the whole section with class "machine", change its id, photos and details. -->
+<section class="sec machine" id="que-track-dumper"><div class="wrap"><div class="mfeat"><img src="assets/machinery/que-hero.jpg" alt="QUE Track Dumper" loading="lazy"><div><h2>QUE Track Dumper</h2><p class="lead">A compact tracked dumper that moves sand, soil, gravel and debris through confined spaces, even on slopes.</p><ul class="mstats"><li><b>500 kg</b>Payload</li><li><b>8.4 HP</b>Honda engine</li><li><b>800 mm</b>Width</li></ul><a class="btn btn-p" href="contact.html">Get a Quote</a></div></div>
+<ul class="mpts"><li>Compact design for narrow work areas</li><li>Tracks for traction and stability</li><li>Simple controls, less operator effort</li><li>Self-loading with hydraulic tipping</li><li>Rugged build and low maintenance</li><li>For construction, landscaping, utility, industrial and renovation work</li></ul>
+<h3>Specifications</h3><dl class="mspec"><div><dt>Engine</dt><dd>Honda 4-stroke petrol, air cooled, 270 cc</dd></div><div><dt>Net power</dt><dd>6.3 kW (8.4 HP) at 3600 rpm</dd></div><div><dt>Starting</dt><dd>Recoil / electric</dd></div><div><dt>Tipping</dt><dd>Hydraulic</dd></div><div><dt>Loading</dt><dd>Self-loading</dd></div><div><dt>Steering</dt><dd>Skid steer</dd></div><div><dt>Tracks</dt><dd>Rubber, 180 mm wide</dd></div><div><dt>Travel speed</dt><dd>3.9 km/h</dd></div><div><dt>Length</dt><dd>1600 mm</dd></div><div><dt>Width</dt><dd>800 mm</dd></div><div><dt>Height</dt><dd>1290 mm</dd></div><div><dt>Dry weight</dt><dd>410 kg</dd></div><div><dt>Payload</dt><dd>500 kg</dd></div></dl><div class="mgal"><img src="assets/machinery/que-site.jpg" alt="QUE Track Dumper" loading="lazy"><img src="assets/machinery/que-garden.jpg" alt="QUE Track Dumper" loading="lazy"><img src="assets/machinery/que-engine.jpg" alt="QUE Track Dumper" loading="lazy"><img src="assets/machinery/que-work.jpg" alt="QUE Track Dumper" loading="lazy"></div></div></section>
+<section class="sec cta-band"><div class="wrap"><h2>Need a machine for your site?</h2><p class="lead">Send us the machine type, capacity, quantity and destination. We reply with price and lead time.</p><div class="row"><a class="btn btn-p" href="contact.html">Get a Quote</a></div></div></section>
+</main>
+<footer class="ftr">
+  <div class="wrap">
+    <div class="g">
+      <div>
+        <a class="logo" href="index.html"><img src="assets/logo-white.png" alt="Monocoque"></a>
+        <p style="margin-top:18px;max-width:340px">Monocoque Pvt Ltd is a leading engineering company with over decades of expertise across the Marine, Oil &amp; Gas, Automobile, Aerospace, Defence and other industrial sectors.</p>
+        <div class="soc"><a href="https://instagram.com/monocoqueindia" aria-label="Instagram" target="_blank" rel="noopener">In</a><a href="https://x.com/Monocoqueindia" aria-label="X" target="_blank" rel="noopener">X</a><a href="https://facebook.com/share/18Nqrsx1s8" aria-label="Facebook" target="_blank" rel="noopener">Fb</a></div>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="sectors.html">Industries</a></li><li><a href="agricultural-machinery.html">Agricultural Machinery</a></li><li><a href="construction-machinery.html">Construction Machinery</a></li><li><a href="career.html">Careers</a></li></ul></div>
+      <div><h4>Capabilities</h4><ul><li><a href="capability-manufacturing.html">Advanced Manufacturing</a></li><li><a href="capability-prototyping.html">Precision Engineering</a></li><li><a href="capability-cnc.html">CNC / CAD-CAM</a></li><li><a href="capability-quality.html">Quality Control</a></li><li><a href="inspection-ndt.html">Inspection &amp; NDT</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+919072509773">+91 90725 09773</a></li><li><a href="mailto:sales@monocoqueindia.com">sales@monocoqueindia.com</a></li><li><strong style="color:#fff">Kochi:</strong> 3rd Floor, Maria Arcade, Chathangattu Rd, Palarivattom, Kochi, Kerala 682025</li><li><strong style="color:#fff">Coimbatore:</strong> Covai Tech Park, Tower No. 04, Floor No. 01, Kovai Thiru Nagar, Kalapatty, Coimbatore, Tamil Nadu 641014</li></ul></div>
+    </div>
+    <div class="bot"><span>&copy; 2026 Monocoque Pvt Ltd. All rights reserved.</span><span>Kochi &middot; Coimbatore</span></div>
+  </div>
+</footer>
+<!-- SCRIPTS: shared behaviour (menu, slider, counters, carousel) - see comments inside js/site.js -->
+<script src="js/site.js?v=20270101"></script>
+</body>
+</html>
